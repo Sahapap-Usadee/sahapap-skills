@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 178" width="1080" height="178" role="img" aria-labelledby="title desc">
+  <title id="title">sahapap-mode</title>
+  <desc id="desc">A failing check branches into a fix and a review, then both meet at a passing check.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.4" fill="#89a4ca" opacity=".28"/>
+    </pattern>
+    <linearGradient id="ink">
+      <stop stop-color="#101827"/><stop offset="1" stop-color="#17243b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="178" rx="16" fill="url(#ink)"/>
+  <rect x="625" y="12" width="440" height="154" fill="url(#dots)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 70l21 19-21 19m29 0h24" stroke="#66ebc3" stroke-width="9"/>
+    <path d="M700 89h55c36 0 26-44 64-44h62c38 0 28 44 66 44h40" stroke="#9baeff" stroke-width="5"/>
+    <path d="M700 89h55c36 0 26 44 64 44h62c38 0 28-44 66-44h40" stroke="#66ebc3" stroke-width="5"/>
+    <circle cx="699" cy="89" r="23" fill="#20273b" stroke="#ff927e" stroke-width="4"/>
+    <path d="M691 81l16 16m0-16-16 16" stroke="#ff927e" stroke-width="4.5"/>
+    <circle cx="850" cy="45" r="10" stroke="#9baeff" fill="#17243b" stroke-width="5"/>
+    <circle cx="850" cy="133" r="10" stroke="#66ebc3" fill="#17243b" stroke-width="5"/>
+    <circle cx="998" cy="89" r="27" fill="#66ebc3"/>
+    <path d="M986 89l8 8 16-17" stroke="#101827" stroke-width="6"/>
+  </g>
+  <text x="136" y="109" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="70" font-weight="700" letter-spacing="-3" fill="#f3f8ff">sahapap-mode</text>
+</svg>

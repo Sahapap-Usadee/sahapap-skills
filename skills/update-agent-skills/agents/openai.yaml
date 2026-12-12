@@ -1,0 +1,5 @@
+interface:
+  display_name: 'Update Agent Skills'
+  short_description: 'Update Matt Pocock and pstack skills and audit sahapap-mode'
+policy:
+  allow_implicit_invocation: false

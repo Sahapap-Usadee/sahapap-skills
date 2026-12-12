@@ -1,0 +1,15 @@
+{
+  "name": "sahapap",
+  "owner": {
+    "name": "Sahapap Usadee"
+  },
+  "plugins": [
+    {
+      "name": "sahapap-skills",
+      "version": "1.0.0",
+      "description": "Diagnose bugs, choose a playbook and verify the result with sahapap-mode.",
+      "source": "./"
+    }
+  ],
+  "description": "Verification-first engineering skills for coding agents."
+}

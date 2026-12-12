@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sahapap Mode"
+  short_description: "Personal engineering mode: playbooks, verification-first rigor, alignment, TDD, and review"
+policy:
+  allow_implicit_invocation: false

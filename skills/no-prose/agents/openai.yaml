@@ -1,0 +1,5 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Audit agent instructions and measure the effect of pruning"
+policy:
+  allow_implicit_invocation: false

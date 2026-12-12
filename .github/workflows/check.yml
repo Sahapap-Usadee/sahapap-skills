@@ -1,0 +1,47 @@
+name: Verify skills
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Check tracked content for private data
+        run: python3 -B scripts/check_public.py
+      - run: python3 -B -m unittest discover -s tests -v
+      - name: Check isolated plugin dependencies
+        run: |
+          export HOME="$(mktemp -d)"
+          python3 scripts/stable.py --plugin-cache
+          test ! -e "$HOME/.agents/skills"
+          export HOME="$HOME/.local/share/sahapap-skills/plugins/current"
+          python3 "$HOME/.agents/skills/update-agent-skills/scripts/audit-sahapap-mode.py"
+
+  stable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install, update and remove the default suite
+        shell: pwsh
+        run: |
+          $python = if ($IsWindows) { "python" } else { "python3" }
+          & $python -B -m unittest discover -s tests -p test_stable.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python -B tests/portable_install.py

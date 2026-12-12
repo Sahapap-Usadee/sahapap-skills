@@ -1,0 +1,5 @@
+interface:
+  display_name: "Parallel Swarm"
+  short_description: "Divide a task into independently verifiable parallel slices"
+policy:
+  allow_implicit_invocation: false

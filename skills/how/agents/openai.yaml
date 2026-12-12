@@ -1,0 +1,5 @@
+interface:
+  display_name: "How"
+  short_description: "Trace how a subsystem works without editing files"
+policy:
+  allow_implicit_invocation: false

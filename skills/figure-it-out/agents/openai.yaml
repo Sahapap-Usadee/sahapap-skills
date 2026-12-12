@@ -1,0 +1,5 @@
+interface:
+  display_name: "Figure It Out"
+  short_description: "Design a verifiable workflow for unusual or multi-part work"
+policy:
+  allow_implicit_invocation: false

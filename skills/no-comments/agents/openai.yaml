@@ -1,0 +1,5 @@
+interface:
+  display_name: "Comment Cleanup"
+  short_description: "Remove redundant comments while preserving unresolved constraints"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,25 @@
+name: Suggest an improvement
+description: Describe a task that a skill, the installer or the docs could make easier.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [project scope](https://github.com/Sahapap-Usadee/sahapap-skills/blob/main/SCOPE.md).
+        Issues are public. Use a made-up example and leave out private details and session logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do?
+      description: Name the skill or step and explain where you got stuck.
+      placeholder: I installed the skills but couldn't tell which version my agent was using.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make that easier?
+      description: Describe the result you would like to see. An example is enough.
+      placeholder: I'd like to see the active version when I run the audit.
+    validations:
+      required: true

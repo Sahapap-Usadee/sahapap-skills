@@ -1,0 +1,5 @@
+interface:
+  display_name: "Recall"
+  short_description: "Recover a scoped topic from session history and shared records"
+policy:
+  allow_implicit_invocation: false

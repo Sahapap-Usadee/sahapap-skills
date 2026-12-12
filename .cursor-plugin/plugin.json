@@ -1,0 +1,9 @@
+{
+  "name": "sahapap-skills",
+  "version": "1.0.0",
+  "description": "Diagnose bugs, choose a playbook and verify the result with sahapap-mode.",
+  "author": {
+    "name": "Sahapap Usadee"
+  },
+  "license": "MIT"
+}

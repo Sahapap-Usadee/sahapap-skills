@@ -1,0 +1,8 @@
+{
+  "name": "sahapap-skills",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "bin": { "sahapap-skills": "scripts/cli.cjs" },
+  "files": ["scripts/cli.cjs", "scripts/junctions.cjs", "scripts/stable.py", "scripts/suite.py", "scripts/check_references.py", "upstream.lock.json", "skills", "THIRD_PARTY_NOTICES.md"]
+}

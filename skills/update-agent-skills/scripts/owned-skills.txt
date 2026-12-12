@@ -1,0 +1,14 @@
+arena
+comment-sicko
+figure-it-out
+how
+interrogate
+no-comments
+no-prose
+parallel-swarm
+recall
+reflect
+sahapap-mode
+show-me-your-work
+skill-audit
+update-agent-skills

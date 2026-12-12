@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Reproduce failures in a proposed change with isolated checks"
+policy:
+  allow_implicit_invocation: false
