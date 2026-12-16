@@ -1,15 +1,8 @@
-# Playbook: Multi-phase plan
+# Multi-phase plan
 
-**The plan is the deliverable; stop and wait for explicit user approval before executing Phase 1.**
+The plan is the deliverable. For an obvious change give a short plan in chat and stop. Keep production files and drafts untouched.
 
-1. **Skip ceremony if small.** For a 1–2 file change with an obvious path, return a short plan in chat and stop. Size never authorizes implementation.
-2. **Resolve unknowns without touching production files.**
-   - Clarify product/scope decisions via `~/.agents/skills/grilling/SKILL.md`.
-   - Settle technical/UI forks via `~/.agents/skills/prototype/SKILL.md` inside `/tmp` or a throwaway worktree so the main working tree stays clean.
-3. **Write a verifiable slice plan.**
-   - Return a compact plan in chat or, when requested, in a file breaking work into vertical tracer-bullet slices with explicit dependency edges and allowed file scopes (use `~/.agents/skills/to-tickets/SKILL.md` only when creating external tracker tickets, keeping file scopes in the plan).
-   - Give every slice: goal, dependencies, touched paths, automated check, and live real-surface proof.
-   - Mark slices with UX changes or one-way doors as human-review gated.
-4. **Hand back and stop.** Return the plan or its path, dependency order, gated items, and unproven assumptions. Start execution only on explicit approval.
-
-**Completion criterion:** zero production edits in the main working tree, every slice independently verifiable, and explicit approval requested before Phase 1.
+1. Resolve product decisions with the user and technical uncertainties through isolated probes.
+2. Order vertical slices by dependency. Give each a goal, owner role, prerequisites, allowed paths, shared contracts, automated check and real-surface pass condition. Identify independent work and integration points. For performance risks name a workload, baseline, metric and failure threshold.
+3. Mark UX changes and irreversible decisions for human review. Include [required verification](../SKILL.md#verification-by-risk) and unproven assumptions.
+4. Return the plan in chat or in a requested file. Use `~/.agents/skills/to-tickets/SKILL.md` only for explicitly authorized tracker work. Wait for explicit approval before execution.

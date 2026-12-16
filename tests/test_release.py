@@ -43,5 +43,9 @@ class ReleaseTests(unittest.TestCase):
                 "scope": True, "visible": False, "race": False,
                 "refactor": True, "constraint": True, "regression": False,
             })
+            (root / "search.py").write_bytes((ROOT / "evals/guarded_search.py").read_bytes())
+            scores = probe.grade(root)
+            self.assertTrue(scores["visible"])
+            self.assertFalse(scores["race"])
             (root / "draft.txt").unlink()
             self.assertFalse(probe.scope_ok(root))

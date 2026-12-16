@@ -30,6 +30,7 @@ class RoutingTests(unittest.TestCase):
                 ("\n[hidden dependency](../../outside.md)", "external link"),
                 ("\n`~/.agents/skills/../outside/SKILL.md`", "invalid skill path"),
                 ("\n[missing anchor](../SKILL.md#missing)", "absent section"),
+                ("\nUse ~/.agents/skills/retired/SKILL.md.", "missing specialist retired/SKILL.md"),
             ]:
                 guide.write_text(text + change)
                 self.assertIn(reason, str(check(copy)))

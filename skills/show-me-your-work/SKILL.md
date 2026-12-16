@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: an append-only TSV log with one row per decision (what, why, evidence, result) audited against the transcript."
+description: "Keep one append-only decision trail for long-running work. Link evidence to decisions and audit the trail within authorized scope."
 disable-model-invocation: true
 ---
 
@@ -8,39 +8,16 @@ disable-model-invocation: true
 
 In the optional plugin bundle, resolve global skill paths against sibling skills first, then `~/.local/share/sahapap-skills/plugins/current/.agents/skills/`. Pass resolved paths to workers. Report missing dependencies without installing them.
 
-Keep one canonical append-only decision log.
+## Record decisions
 
-## Format
+Use a persistent file only when authorized. Otherwise keep a checkpoint in chat. Maintain current task status in the host checklist. The trail records decisions, pivots, checks, handoffs and blockers, skipping routine actions.
 
-A single TSV file, one row per decision. Cells stay single-line. Evidence is a pointer (`commit SHA`, PR #, `file:line`, artifact/log/screenshot path), never prose.
+Use one append-only TSV (`decisions.tsv` or an agreed path), uncommitted unless committing that file is specifically authorized. Use a single coordinator to append worker reports. Follow `references/decision-log-template.tsv` with columns `ts`, `phase`, `decision`, `why`, `evidence`, `result`. The evidence cell points to a revision, PR, source line or redacted artifact.
 
-Start from `references/decision-log-template.tsv` (columns: `ts`, `phase`, `decision`, `why`, `evidence`, `result`).
+Run `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` for timestamps, header and single-line, formula-safe cells. On takeover use a `start` row identifying the new run and prior timestamp range. Supersede inaccurate rows with new ones. Never rewrite history.
 
-## Logging a row
+## Audit within scope
 
-Write plain, concrete entries (apply `~/.agents/skills/unslop/SKILL.md`). Use `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` — it stamps ISO8601 `ts`, initializes the header, strips tabs/newlines, and neutralizes formula-leading characters (`=`, `+`, `-`, `@`).
+Before handoff, resolve evidence pointers and reconcile this run's decisions with actual outputs. If authorized and available, compare this run's scoped transcript for omissions and unsupported claims. Keep unrelated sessions and sensitive data private. Record gaps and corrections. A file or transcript you could not inspect remains unverified.
 
-Log decision points and checkpoints, not every action: a fork chosen, a unit verified, a pivot or revert with its trigger, a blocker surfaced, or a gate fixed. When a new conversation or replacement agent appends to an existing log, its first row uses phase `start` (recording the prior `ts` range it did not write and its own run/agent id).
-
-## Where it lives & rules
-
-- Keep at `decisions.tsv` or `.audit/<task-slug>.tsv` (uncommitted by default; commit when reviewers need the trail to trust an ambitious PR).
-- **Append-only:** never edit or delete prior rows; supersede a wrong call with a new row.
-- Prefer evidence produced by committed scripts over hand-made one-offs (`~/.agents/skills/principle-encode-lessons-in-structure/SKILL.md`).
-
-## Audit the log against the transcript
-
-Before handing back, read THIS run's raw transcript (Antigravity: `~/.gemini/antigravity/brain/<uuid>/.system_generated/logs/transcript.jsonl`; Claude Code: `~/.claude/projects/<slug>/*.jsonl`; Cursor: active workspace `agent-transcripts/` — never glob unrelated projects). Walk every row this run wrote:
-- Confirm every row maps to a real decision/action and every evidence pointer resolves to what it claims.
-- Add rows for any unlogged fork, pivot, or abandoned approach.
-- Supersede (never edit/delete) any inaccurate row with what actually happened.
-
-## Independent review of the trail
-
-Before handing back, spawn a fresh read-only reviewer subagent (prefer another model family when available; disclose the reviewer model name on its own line `reviewed by <model>`). Self-review is not a substitute. The reviewer reads the TSV trail and raw transcript and flags:
-- Decisions with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
-- Risky choices in hindsight (premature, scope-creeping, papering over symptoms).
-- Gaps a human would miss on a quick skim.
-
-End the reply with an `Attention` section starting with `reviewed by <model>`, followed by specific row/moment flags (or `No flags`).
+For an independent audit, use a fresh read-only reviewer when permitted. Prefer a different family only if allowed to receive the evidence. Supply the trail and only authorized source material. Ask for skipped checks, weak evidence, risky decisions and missing handoffs. Report the reviewer, flags and unverified portions. If required review is unavailable, leave it pending. Logging alone never authorizes reading transcripts, delegation, commits or publication.

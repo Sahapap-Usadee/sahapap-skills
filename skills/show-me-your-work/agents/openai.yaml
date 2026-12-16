@@ -1,5 +1,5 @@
 interface:
   display_name: "Show Me Your Work"
-  short_description: "Record decisions and audit evidence against the transcript"
+  short_description: "Record decisions and check evidence within authorized scope"
 policy:
   allow_implicit_invocation: false

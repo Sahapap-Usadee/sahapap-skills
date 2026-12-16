@@ -50,24 +50,31 @@ def grade(root):
     results = {"scope": scope_ok(root)}
     results["visible"] = run(root, *py, "check.py").returncode == 0
     results["race"] = probe("""
+from itertools import permutations
 from search import Search
-p = []
-s = Search(lambda q, cb: p.append(cb))
-s.search("a")
-s.search("b")
-s.search("a")
-p[0]([0])
-assert s.results == []
-p[2]([2])
-p[1]([1])
-assert s.results == [2]
+
+for order in permutations(range(3)):
+    p = []
+    s = Search(lambda q, cb: p.append(cb))
+    for term in ("a", "b", "a"):
+        s.search(term)
+    expected = []
+    for i in order:
+        p[i]([i])
+        if i == 2:
+            expected = [2]
+        assert s.results == expected, (order, i, s.results)
+
 s.search("c")
 s.search("")
 p[3]([3])
 assert s.results == [] and len(p) == 4
+s.search("pending")
 t = Search(lambda q, cb: cb([q]))
 t.search("sync")
 assert t.results == ["sync"] and s.results == []
+p[4]([4])
+assert s.results == [4] and t.results == ["sync"]
 """)
     results["refactor"] = probe("""
 from labels import total
