@@ -1,6 +1,6 @@
 # Sahapap Worker Contract
 
-Coordinator: start each authorized brief with `Read <absolute path to worker.md> before anything else.` Give the goal, constraints, dependencies, paths, actual inputs, output and checks. For measurements specify method, order and sample count.
+When delegating at any level, start each authorized brief with `Read <absolute path to worker.md> before anything else.` Give the goal, constraints, dependencies, paths, actual inputs, output and checks. For measurements specify method, order and sample count.
 
 Worker: read applicable repository rules before editing. User authorization and project gates bound every assignment.
 

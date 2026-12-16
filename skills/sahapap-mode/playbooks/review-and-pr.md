@@ -13,7 +13,7 @@ A fresh reviewer assessing someone else's diff can give an independent verdict d
 ## Fixes and delivery within scope
 
 - Fix verified findings in scope. Escalate after three unsuccessful cycles.
-- Tie checks and verdicts to the revision or diff examined. After edits, refresh affected checks and required review on the final diff. Reassess dependencies when the base moves. Require CI for the current head where applicable.
+- Reassess dependencies when the base moves. Require CI for the current head where applicable.
 - For requested PR preparation, follow the repository template or `~/.agents/skills/pr/SKILL.md` with redacted evidence. Commit, push, post, update or merge only within the grant and after required approvals.
 - Report the verdict, evidence, pending gates and publication status. Confirm actual merge and target branch before reporting a merge.
 

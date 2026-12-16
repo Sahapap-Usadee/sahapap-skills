@@ -13,7 +13,7 @@ In the optional plugin bundle, resolve global skill paths against sibling skills
 Confirm permission and host support for delegation. Otherwise perform allowed work directly and report any missing coverage or independent verdict.
 
 - Define the result and checks. Split coverage into required slices or declare the race selection rule (first pass, rank all or best of) up front. Use `arena` for judged designs and `interrogate` for adversarial checks.
-- Settle shared contracts first. Assign one writer per write scope, including shared files. Keep coupled edits together. Run independent work in parallel in isolated workspaces. Start dependent checks only after prerequisite writes finish and their outputs are verified.
+- Settle shared contracts first. Assign one writer per write scope, including shared files. Keep coupled edits together. Run independent work in parallel in isolated workspaces. Start dependent writes and checks only after prerequisite writes finish and their outputs are verified.
 - Inherit the parent model unless a different model or multi-model race is requested and allowed. Name requested race arms and disclose unavailable models or fallbacks.
 
 ## Dispatch and monitor

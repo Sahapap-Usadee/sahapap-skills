@@ -32,7 +32,7 @@ Assess each change separately. For integrated work apply the strongest applicabl
 - **Normal** · Check changed behavior against acceptance criteria and regressions on the affected surface. Seek another reviewer for a specific unresolved concern.
 - **High** · Shared state, concurrency (including late callbacks after clear or reissue), permissions, sensitive data, migrations or contested behavior require failure cases, runtime evidence and independent review regardless of diff size.
 
-Inspect the final diff. Tie results to what ran. For dirty or untracked inputs and outputs identify the relevant files and tested state alongside the base revision. A commit alone covers only committed content.
+Inspect the final diff. Tie results to the tested revision and any dirty or untracked inputs and outputs. After edits or input changes, refresh affected checks and required reviews.
 
 For authorized independent review follow [review](playbooks/review-and-pr.md#review) with a non-author. If a required check or reviewer is unavailable, finish allowed checks and explicitly report the pending gate, scope and next check. A passing replay cannot clear a required review.
 
