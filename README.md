@@ -55,7 +55,7 @@ Trace the data. Cite the code and propose
 a test. Stop before editing.
 ```
 
-Once the diagnosis makes sense, continue in the same chat.
+With only a trace, expect a source location where available, a hypothesis and the missing check. Once the diagnosis makes sense, continue in the same chat.
 
 ```text
 /sahapap-mode Add the failing test.
@@ -85,7 +85,7 @@ Show the failure sequence and cite the
 relevant lines. Don't edit or publish.
 ```
 
-For code changes, the [worker instructions](skills/sahapap-mode/worker.md) separate implementation from verification. Independent review requires an agent that can start another agent. If yours can't, open a new session and give it the diff and the original request.
+An isolated low-risk edit can finish with a focused check. A one-line race still needs failure cases, runtime evidence and an independent reviewer. If delegation is unavailable, expect a pending review with the request, diff and checks for a fresh reviewer. [See how risk sets the checks](skills/sahapap-mode/SKILL.md#verification-by-risk).
 
 ## Try it here
 
@@ -110,7 +110,7 @@ the installer or change any files.
 | [Lauren Tan · pstack](https://github.com/cursor/plugins/tree/main/pstack) | 46 | `/architect Sketch two ways to own search state.` |
 | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/claude-api) | 1 | `/claude-api Review this Claude API request.` |
 
-The full install links playbook decisions to the installed specialists. For example, [bug fix](skills/sahapap-mode/playbooks/bug-fix.md) can use Matt’s `diagnosing-bugs`, Lauren’s `principle-fix-root-causes` and Matt’s `tdd`. The installer preserves the router and all seven playbooks exactly as written here. Your agent controls which commands appear in its picker.
+The full install links playbook decisions to the installed specialists. For example, [bug fix](skills/sahapap-mode/playbooks/bug-fix.md) uses `diagnosing-bugs` for hard or intermittent failures. The installer preserves the router and all seven playbooks exactly as written here. Your agent controls which commands appear in its picker.
 
 ### Choose a playbook
 
@@ -132,7 +132,7 @@ Use [sahapap-mode](skills/sahapap-mode/SKILL.md) to choose the workflow, or star
 | --- | --- |
 | Understand a project | [how](skills/how/SKILL.md) traces the current code. [recall](skills/recall/SKILL.md) looks up earlier decisions in local sessions and project records. |
 | Challenge a change | [interrogate](skills/interrogate/SKILL.md) tries to reproduce failures. [arena](skills/arena/SKILL.md) compares competing implementations. |
-| Divide a large job | [parallel-swarm](skills/parallel-swarm/SKILL.md) distributes independent tasks. [figure-it-out](skills/figure-it-out/SKILL.md) sets up experiments for open questions. |
+| Divide a large job | [parallel-swarm](skills/parallel-swarm/SKILL.md) coordinates isolated writers and handoffs. [figure-it-out](skills/figure-it-out/SKILL.md) compares repeated experiments against a fixed baseline. |
 | Review comments | [comment-sicko](skills/comment-sicko/SKILL.md) reports findings without editing. [no-comments](skills/no-comments/SKILL.md) removes redundant narration when authorized and preserves unresolved constraints. |
 | Improve instructions | [reflect](skills/reflect/SKILL.md) learns from a session. [skill-audit](skills/skill-audit/SKILL.md) proposes edits. [no-prose](skills/no-prose/SKILL.md) tests whether instructions change results. |
 | Keep a record | [show-me-your-work](skills/show-me-your-work/SKILL.md) logs decisions and evidence. |

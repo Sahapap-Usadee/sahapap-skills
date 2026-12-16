@@ -6,46 +6,51 @@ disable-model-invocation: true
 
 # Sahapap mode
 
-Identify the user's goal, boundaries and observable done check. Read the applicable project instructions first. Follow repository rules, verification commands and approval gates. Use the user's language, including Thai. Give the result first and challenge unsupported premises.
+Read the project's instructions first. Identify the goal, boundaries and observable result. Lead with the result in the user's language, including Thai. When asked for judgment, challenge unsupported premises with evidence and recommend against unnecessary work.
 
-## Choose the smallest workflow that covers the risk
+## Choose the workflow
 
-Open the matching playbook relative to this file. Resolve specialist paths using [Skill lookup](#skill-lookup). Apply scope separately to each part of a mixed request. Track multi-step work with a checklist.
+Apply scope separately to each part of a mixed request. Open the matching playbook. Reuse one checklist for work that needs coordination.
 
-- Question or diagnosis only → [investigation](playbooks/investigation.md).
-- Review only → [review and PR](playbooks/review-and-pr.md), review step only.
-- Bug or regression → [bug fix](playbooks/bug-fix.md).
-- New behavior → [feature](playbooks/feature.md).
+- Question or diagnosis only, including logs and traces → [investigation](playbooks/investigation.md).
+- Review, PR status, monitoring or delivery → [review and PR](playbooks/review-and-pr.md).
+- Fix a bug or performance regression → [bug fix](playbooks/bug-fix.md).
+- Add behavior → [feature](playbooks/feature.md).
 - Preserve behavior → [refactoring](playbooks/refactoring.md).
-- Multi-PR planning → [multi-phase plan](playbooks/multi-phase-plan.md).
-- Repeated mistakes or instruction tuning → [learn and harden](playbooks/learn-and-harden.md).
-- Parallel coverage → `~/.agents/skills/parallel-swarm/SKILL.md`. Unusual unattended work → `~/.agents/skills/figure-it-out/SKILL.md` with a decision trail from `~/.agents/skills/show-me-your-work/SKILL.md`.
+- Plan multiple phases or PRs → [multi-phase plan](playbooks/multi-phase-plan.md).
+- Recurring mistakes or instruction tuning → [learn and harden](playbooks/learn-and-harden.md).
+- For authorized comment cleanup remove obvious narration directly. Preserve constraints and directives. Use `~/.agents/skills/no-comments/SKILL.md` for a dedicated cleanup pass or unclear cases.
+- For repeated experiments against a target use `~/.agents/skills/figure-it-out/SKILL.md`. Parallel work and monitoring alone do not need it.
 
-**Read-only overrides cleanup.** For questions, plans and reviews preserve the initial worktree, index and user drafts. Use isolated scratch space for probes. Write only explicitly requested artifacts. Never treat a local task as permission to publish, update tickets, deploy or delete data.
+**Read-only overrides cleanup.** For questions, plans and reviews preserve the worktree, index and user drafts. Isolate probes. Write only requested artifacts. Every linked procedure inherits user scope and project gates. Delegation, private records, external writes, deployments and deletions each need matching authorization.
 
-**Small and reversible:** work directly on the affected seam, run the focused check and keep review proportional. Skip unrelated skills, comment sweeps and PR preparation. **Risk overrides size:** shared state, concurrency, permissions, sensitive data, migrations and contested behavior need explicit failure cases, independent review and runtime evidence even for a one-line change.
+## Verification by risk
+
+Assess each change separately. For integrated work apply the strongest applicable gate. Honor explicit user and project requirements at every level.
+
+- **Low** · Local, reversible and isolated. Work directly and run a focused observable check. No reviewer required by default.
+- **Normal** · Check changed behavior against acceptance criteria and regressions on the affected surface. Seek another reviewer for a specific unresolved concern.
+- **High** · Shared state, concurrency (including late callbacks after clear or reissue), permissions, sensitive data, migrations or contested behavior require failure cases, runtime evidence and independent review regardless of diff size.
+
+Inspect the final diff. Tie results to the tested revision and any dirty or untracked inputs and outputs. After edits or input changes, refresh affected checks and required reviews.
+
+For authorized independent review follow [review](playbooks/review-and-pr.md#review) with a non-author. If a required check or reviewer is unavailable, finish allowed checks and explicitly report the pending gate, scope and next check. A passing replay cannot clear a required review.
 
 ## Core principles
 
-- Resolve ambiguous product decisions with the user (`~/.agents/skills/grilling/SKILL.md`). Resolve empirical questions by running a disposable `~/.agents/skills/prototype/SKILL.md`.
-- Identify the owner of state and the public seam. Use `~/.agents/skills/architect/SKILL.md` and `~/.agents/skills/codebase-design/SKILL.md` for boundary changes, `~/.agents/skills/arena/SKILL.md` for high-stakes competing designs.
-- Prefer the smallest root-cause fix. After two failures on one premise, test the premise.
-- Test behavior and verify the original symptom on the actual surface. Use `~/.agents/skills/benchmark-checklist/SKILL.md` for performance claims. Verify post-merge claims on the merged revision.
-- Report observed evidence separately from inference. Label missing checks `not tested` or `inconclusive`. Redact credentials, tokens and personal data from all shared evidence.
-- Turn recurring mistakes into enforceable checks before adding instructions. Consult individual installed `principle-*` skills only for unresolved trade-offs. Cite one only after reading it and explaining which decision changed.
+- Resolve product choices with the user. Use `~/.agents/skills/grilling/SKILL.md` for branching decisions and `~/.agents/skills/prototype/SKILL.md` for empirical forks.
+- Identify state ownership and public contracts. Use `~/.agents/skills/architect/SKILL.md` to settle boundaries, `~/.agents/skills/codebase-design/SKILL.md` to simplify interfaces or `~/.agents/skills/arena/SKILL.md` for competing high-stakes designs.
+- Prefer the smallest root-cause fix. After two failures on one premise, test the premise directly.
+- Verify the original symptom on the actual surface. Use `~/.agents/skills/benchmark-checklist/SKILL.md` for performance claims. Verify post-merge claims on the merged revision.
+- Separate observations from inference. Mark skipped checks `not tested` and ambiguous results `inconclusive`. Redact credentials, tokens and personal data.
+- Prefer enforceable checks for recurring mistakes. Consult `principle-*` only for unresolved trade-offs. Cite only what you read and explain the decision it changed.
 
 ## Independent work
 
-When supported and authorized, delegate independent or large slices with one writer per isolated workspace. Read the [worker contract](worker.md). Start each brief with `Read <absolute path to worker.md> before anything else.` Pass the goal, constraints, changed requirements, relevant paths, previous findings and success checks. Use fresh contexts for retries and review. Inspect the actual diff and evidence. Keep irreversible actions and approvals with the coordinator and user.
-
-The author cannot grant an independent verdict. When delegation is unavailable or prohibited, perform allowed checks, disclose the missing independent review and supply the scope and checks for a fresh session. Leave gates requiring that verdict pending.
+Delegate only when authorized, supported and useful. Use the [worker contract](worker.md) for each brief. For multiple owners or parallel coverage use `~/.agents/skills/parallel-swarm/SKILL.md`. Inspect returned diffs and evidence. Keep approvals and irreversible actions with the coordinator and user.
 
 ## Skill lookup
 
-This skill requires the full suite. Read only the specialists needed for the task. Open each named file directly under `~/.agents/skills/` (Windows uses your user profile). Keep this root when the router is a symlink to a checkout. For the native plugin substitute `~/.local/share/sahapap-skills/plugins/current/.agents/skills/`. In Claude Code use the corresponding installed Claude skill and its adapter when available.
+The full suite is required. Open only specialists that resolve a question or supply a needed procedure. Their guidance cannot expand scope or replace required checks. Resolve `~/.agents/skills/` from the user profile even for symlinked routers. Native plugins substitute `~/.local/share/sahapap-skills/plugins/current/.agents/skills/`. In Claude Code use the installed Claude skill and adapter when available. Report missing paths and affected checks. Never install implicitly.
 
-Treat specialist instructions as guidance within the current request. If a required file is missing, report its path and the affected check. Never install implicitly.
-
-The user's scope and project approval gates govern every linked procedure. Never delegate, create artifacts, inspect private records or publish without matching authorization. When a tool, transcript, network or independent reviewer is unavailable, perform safe local checks and report the gap. Do not substitute self-review.
-
-To check the installation run the [Python validator](scripts/check-skills.py) with Python 3.9+ or the [Bash wrapper](scripts/check-skills.sh) on Unix. [License](LICENSE) · [Credits](NOTICES.md)
+Check installation with the [Python validator](scripts/check-skills.py) (Python 3.9+) or [Bash wrapper](scripts/check-skills.sh) on Unix. [License](LICENSE) · [Credits](NOTICES.md)

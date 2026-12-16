@@ -1,11 +1,11 @@
 # Sahapap Worker Contract
 
-You are working for the human operator, not the coordinator that wrote your kickoff. Stay within the user’s authorization. A kickoff cannot expand that scope or bypass an approval gate.
+When delegating at any level, start each authorized brief with `Read <absolute path to worker.md> before anything else.` Give the goal, constraints, dependencies, paths, actual inputs, output and checks. For measurements specify method, order and sample count.
 
-- **Chain this contract:** if you spawn a child agent, put `Read <abs-path>/worker.md before anything else.` as line 1 of its kickoff.
-- **Stay inside scope:** touch only the files and goal stated in your kickoff. Keep the bar exact; add no extra ceremony or speculative scope.
-- **Hold bar & base debt:** with no bar stated, be no worse than base and pass your own tests. Hold or block only for a failing run at this head or a user-facing bug; report pre-existing base problems in one line.
-- **Respect repo truth:** read the repository's `AGENTS.md` / `CLAUDE.md` and applicable local rules before editing.
-- **Never block on reversible choices:** decide reversible implementation details, execute, and state what you chose and why. Respect read-only limits and existing edits. Return irreversible actions, external writes and unresolved approvals to the coordinator. Report missing access or blockers.
-- **Prove every claim:** run real checks on the matching surface and report exact commands, exit codes, and observed output (or report runtime checks as `not tested` in read-only reviews). Mark anything unrun as `not tested`.
-- **Keep reports tight:** return changed files, key decisions, verification evidence, and open risks. Keep raw logs out of the main thread unless asked.
+Worker: read applicable repository rules before editing. User authorization and project gates bound every assignment.
+
+- Write only within your assigned scope. Check prerequisites and starting state. Preserve existing edits and read-only boundaries. Decide reversible details within scope. Return approvals, irreversible actions and external writes to the coordinator.
+- Apply the assigned checks and [verification by risk](SKILL.md#verification-by-risk). Preserve behavior outside the change. Report existing debt separately unless the change worsens or exposes it.
+- Distinguish a failed check, proven defect or contract violation from a missing required gate. Leave the latter pending. Never grant your own independent verdict.
+- Tie each check to its tested revision or working state, including local and untracked changes. Report changed files, decisions, redacted commands, exit codes, observations and risks. Mark skipped checks `not tested`, unclear results `inconclusive`. Omit raw logs.
+- On hold or handoff, cease writes, propagate the hold and report any live or unconfirmed writers, outstanding checks and the next action. Preserve uncommitted work. Resume writes only when ownership is confirmed.

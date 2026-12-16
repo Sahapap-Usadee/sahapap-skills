@@ -1,8 +1,7 @@
 # Refactoring
 
-1. Pin observable behavior before editing. Run the existing check or capture actual output at a public seam. Add characterization tests only for uncovered contracts.
-2. Simplify in small verifiable units. For boundary changes consult `~/.agents/skills/architect/SKILL.md` and `~/.agents/skills/codebase-design/SKILL.md`. For broad architecture surveys use `~/.agents/skills/improve-codebase-architecture/SKILL.md`. Check all affected callers and external contracts before retiring an API.
-3. Compare the same inputs and outputs after each unit. Preserve constraints, including platform workarounds. Separate new features and unrelated bugs from this change.
-4. Run [review and PR](review-and-pr.md) within the requested scope.
-
-**Done:** matching observable behavior, confirmed callers and simpler ownership or control flow. Explain any missing verification.
+1. Pin observable behavior before editing. Reuse existing checks or capture representative inputs and outputs. Add characterization tests only for gaps.
+2. Identify what becomes simpler or safer (ownership, invalid states, coupling or control flow). Remove proven dead weight before adding indirection. For broad surveys use `~/.agents/skills/improve-codebase-architecture/SKILL.md`.
+3. Move in small steps. Check callers, strings, config, documentation and external consumers before retiring APIs. Preserve required compatibility and unresolved platform constraints. Separate features and unrelated bug fixes.
+4. Replay the same inputs after each step. For wide changes compare old and new outputs with an equivalence check. Drop your own speculative edits with no demonstrated benefit.
+5. Report the concrete improvement and any gaps in equivalence or [required checks](../SKILL.md#verification-by-risk).

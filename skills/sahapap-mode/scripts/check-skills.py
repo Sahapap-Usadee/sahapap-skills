@@ -61,7 +61,8 @@ def check(root, skills=None):
         if doc.suffix != ".md":
             continue
         body = doc.read_text(encoding="utf-8")
-        for rel in re.findall(r"`~/.agents/skills/([^`]+)`", body):
+        for quoted, bare in re.findall(r"`~/\.agents/skills/([^`]+)`|~/\.agents/skills/([^\s`]+)", body):
+            rel = quoted or bare.rstrip(".,;:!?)")
             if not re.fullmatch(r"[a-z0-9-]+/SKILL\.md|claude-api/shared/prompt-audit\.md", rel):
                 problems.append(f"{doc.name}: invalid skill path {rel}")
             elif not (skills / rel).is_file():

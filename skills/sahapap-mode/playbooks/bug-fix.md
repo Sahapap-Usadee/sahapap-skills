@@ -1,11 +1,7 @@
-# Playbook: Bug fix
+# Bug fix
 
-**Every shipped line traces to runtime evidence; revert only your own edits from any refuted hypothesis.**
-
-1. **Red repro first.** Produce one fast, deterministic command/test that fails (**red**) on the exact symptom. For hard/unclear bugs or flakes, read `~/.agents/skills/diagnosing-bugs/SKILL.md` (and `~/.agents/skills/why/SKILL.md` for regression history).
-2. **Minimise and root-cause.** Strip the repro to load-bearing inputs and falsify hypotheses with runtime evidence (`~/.agents/skills/principle-fix-root-causes/SKILL.md`). After two failed fixes sharing one premise, read `~/.agents/skills/principle-attack-the-premise/SKILL.md`.
-3. **Minimal fix.** If crossing module boundaries, read `~/.agents/skills/architect/SKILL.md`. Implement small 1–2 file fixes directly, or, only if authorized and available, delegate wider edits to a fresh subagent (`worker.md` line 1) with the red seam (`~/.agents/skills/tdd/SKILL.md` + `~/.agents/skills/principle-sequence-verifiable-units/SKILL.md`).
-4. **Verify on the original surface.** Re-run both the regression test and the un-minimised repro; confirm zero leftover debug probes.
-5. **Review within scope.** Run [review and PR](review-and-pr.md) and attach redacted failing-then-passing output.
-
-**Done:** redacted red→green proof on the real surface, zero leftover debug logs, clean independent review, and stated root cause.
+1. **Reproduce the exact symptom.** Drive the original surface yourself where possible. Prefer a fast deterministic red check. For hard or intermittent bugs use `~/.agents/skills/diagnosing-bugs/SKILL.md` to build a loop. Control timing, seed or callback order. Record failures over attempts and conditions. For slowdowns measure a realistic baseline first. With only a capture or no usable loop, follow [investigation](investigation.md#diagnosis) and stop at the evidence limit. Never ship a speculative fix.
+2. **Prove the mechanism.** Minimize the trigger. For competing causes, choose the probe that separates the most predictions, change one variable and inspect runtime evidence. Use `~/.agents/skills/why/SKILL.md` for regression history when useful. Undo only your own edits tied to refuted hypotheses.
+3. **Fix the cause.** Add a focused regression if existing checks miss the real failure and a test can reach it. Use `~/.agents/skills/tdd/SKILL.md` for a test-first sequence when useful. Explain any coverage gap. Prefer deleting a faulty guard when the underlying operation already satisfies the contract.
+4. **Replay.** Remove temporary probes. Replay the original failure and check the intended result still arrives. For callback races force both orders, reissue the first input after a different one (A → B → A) and test invalidation where applicable. Compare failures over matched attempts. Forced schedules do not estimate field frequency.
+5. Report the mechanism, before/after evidence and [required gates](../SKILL.md#verification-by-risk). Callback races require an independent verdict or an explicit pending review.

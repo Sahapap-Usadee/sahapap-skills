@@ -1,10 +1,22 @@
 # Review and PR
 
-**Review only:** run step 2 alone. Preserve the original files and index, including pre-existing edits. Report findings and verification gaps. Never run mutating cleanup on a review request.
+**Review only** runs the review below and stops. Preserve files, drafts and index. Isolate reproductions. Never clean up, fix or publish during review.
 
-1. **Prepare only authorized edits.** Inspect the scoped diff. Use `~/.agents/skills/no-comments/SKILL.md` for requested comment cleanup. Preserve unresolved constraints and avoid unrelated churn.
-2. **Review the exact change.** Follow the team's procedure first. For a small low-risk change one independent reviewer suffices. Otherwise use `~/.agents/skills/code-review/SKILL.md` for spec and standards. For high-risk or contested changes add `~/.agents/skills/interrogate/SKILL.md` with isolated reproductions. Use `~/.agents/skills/blast-radius/SKILL.md` when downstream impact is unclear. Give reviewers the original request and diff, not the author's verdict. Separate verified defects from uncertain risks. If independent review is unavailable, report the gap without claiming a pass.
-3. **Fix and recheck when authorized.** Address verified findings in scope, repeat affected checks after the last edit and refresh review on the final diff. Escalate after three unsuccessful cycles.
-4. **Publish only on request.** Respect repo approval gates. Prepare commits only within authorization. Use the repository PR template or `~/.agents/skills/pr/SKILL.md` with redacted before/after evidence. Pause at required human gates before any remote write.
+**PR status** reads the current state once and stops. For monitoring, follow only [monitoring](#monitoring). Local changes skip delivery unless requested.
 
-**Done:** report the verdict, evidence, unresolved issues and publication status when relevant.
+## Review
+
+Follow the team's procedure and [verification by risk](../SKILL.md#verification-by-risk). Check the original request against the exact base and head or working diff, including relevant untracked files. Distinguish proven defects and contract violations from open risks and pre-existing debt.
+
+A fresh reviewer assessing someone else's diff can give an independent verdict directly. When another reviewer is needed, use a fresh non-author with the request, constraints and final diff. Withhold the author's verdict. Choose coverage for the remaining risk. Use `~/.agents/skills/code-review/SKILL.md` for parallel spec and standards reviews, `~/.agents/skills/interrogate/SKILL.md` for disputed failure paths or `~/.agents/skills/blast-radius/SKILL.md` for uncertain downstream impact. Avoid duplicate panels. For unresolved disagreement, prefer a different model family if supported and authorized to receive the data.
+
+## Fixes and delivery within scope
+
+- Fix verified findings in scope. Escalate after three unsuccessful cycles.
+- Reassess dependencies when the base moves. Require CI for the current head where applicable.
+- For requested PR preparation, follow the repository template or `~/.agents/skills/pr/SKILL.md` with redacted evidence. Commit, push, post, update or merge only within the grant and after required approvals.
+- Report the verdict, evidence, pending gates and publication status. Confirm actual merge and target branch before reporting a merge.
+
+## Monitoring
+
+Use one watcher per job. Re-read the current head and base after events. Ignore late results for older heads. Confirm required checks, artifacts, approvals and applicable review verdicts still cover the current change before reporting readiness. Stop at the requested milestone. If the feed ends earlier, report missing gates and the last verified head. Monitoring alone grants no write or merge authority.
