@@ -1,5 +1,5 @@
 interface:
   display_name: "Reflect"
-  short_description: "Propose durable improvements from an active session"
+  short_description: "Propose skill improvements from the requested session"
 policy:
   allow_implicit_invocation: false

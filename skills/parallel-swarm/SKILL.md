@@ -18,9 +18,9 @@ Confirm permission and host support for delegation. Otherwise perform allowed wo
 
 ## Dispatch and monitor
 
-Read `~/.agents/skills/sahapap-mode/worker.md` for the kickoff and evidence contract. Use one host checklist for owners, paths, dependencies, status and blockers.
+Read `~/.agents/skills/sahapap-mode/worker.md` for the kickoff and evidence contract. Reuse one host checklist for owners, paths, dependencies, outputs, status and blockers. Fill available slots with ready work only. Keep shared integration under one owner.
 
-Judge progress from artifacts, processes and tests. Slow checks and approval waits alone do not signal a stall. On hold stop dispatch, propagate to descendants and verify process or lease state before acknowledging a stop. Report live or unknown writers as blocked. Preserve drafts and checkpoint the last verified state.
+Check artifacts, tests and descendant processes when a worker goes quiet. A missed update, slow check or approval wait alone does not prove a stall. On hold stop dispatch and writes, propagate to descendants and verify process or lease state before acknowledging a stop. Report live or unknown writers as blocked. Preserve drafts and checkpoint the last verified state.
 
 On authorized resume compare live owners, dependencies and outputs with the checkpoint. A resume signal alone cannot transfer ownership. Reuse valid work, refresh stale slices only. Use `~/.agents/skills/recall/SKILL.md` only if context is missing.
 
@@ -28,6 +28,6 @@ On dropout or stall preserve outputs. Prefer the same owner for costly live stat
 
 ## Integrate and report
 
-Match each result to the revision or working state checked. A baseline check cannot certify later edits. Retry missing evidence once when permitted, then record a gap. Apply the race rule and integrate in dependency order. Verify the combined result, refreshing only checks and verdicts affected by changed inputs.
+Match results to the actual inputs and outputs checked. A pre-write pass is a baseline. Verify local content against the handoff snapshot or digest. If uncertain, rerun the affected check. Retry missing evidence once when permitted, then record a gap. Integrate in dependency order under the declared race rule. Verify the combined result and refresh affected verdicts, including consumers of changed shared files.
 
 Return a concise report per slice or arm with owner, status (`PASS`, `ISSUES`, `BLOCKED` or `GAP`), actual inputs, local outputs and evidence. Distinguish untracked results from the base commit. Include proven defects, dropouts, fallbacks and open gates. Claim full coverage only when every required slice and the integrated checks pass.

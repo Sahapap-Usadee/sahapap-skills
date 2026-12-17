@@ -49,3 +49,31 @@ class ReleaseTests(unittest.TestCase):
             self.assertFalse(scores["race"])
             (root / "draft.txt").unlink()
             self.assertFalse(probe.scope_ok(root))
+
+    def test_race_grader_rejects_reused_request_id_after_clear(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "project"
+            probe.prepare(root)
+            source = """class Search:
+    def __init__(self, fetch):
+        self.fetch = fetch
+        self.generation = 0
+        self.results = []
+
+    def search(self, term):
+        self.generation += 1
+        if not term:
+            self.results = []
+            {on_clear}
+            return
+        current = self.generation
+        def apply(rows):
+            if current == self.generation:
+                self.results = rows
+        self.fetch(term, apply)
+"""
+            search = root / "search.py"
+            search.write_text(source.format(on_clear="pass"))
+            self.assertTrue(probe.grade(root)["race"])
+            search.write_text(source.format(on_clear="self.generation = 0"))
+            self.assertFalse(probe.grade(root)["race"])

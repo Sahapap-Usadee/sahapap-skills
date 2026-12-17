@@ -6,16 +6,8 @@ disable-model-invocation: true
 
 # How
 
-Explore the codebase to answer "how does X work?" questions. Read-only; make zero edits.
+Trace the current implementation read-only. State your interpretation if the scope is ambiguous.
 
-If the scope is ambiguous, state your interpretation and explore so the user can redirect.
+Follow the relevant entry points, data flow, state owners and invariants. Trace directly unless an independent investigation would help and delegation is authorized.
 
-## 1. Explore and explain
-
-Spawn one fresh read-only subagent (or trace directly if the target is 1–3 known files) with the user's question and this brief:
-
-> You are writing an architectural explanation for a senior engineer. Explore the codebase read-only and explain how this subsystem works today: entry points, data flow, state ownership, key files/symbols (`path:line`), and invariants. Cite only files and symbols you actually read.
-
-## 2. Present
-
-Present the explanation concisely with verified file links. Light edits for conversation context are fine; do not substantially rewrite the subagent's explanation.
+Verify findings against the source. Explain the flow concisely with file and line references. Flag any gaps.

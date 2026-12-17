@@ -53,28 +53,40 @@ def grade(root):
 from itertools import permutations
 from search import Search
 
-for order in permutations(range(3)):
-    p = []
-    s = Search(lambda q, cb: p.append(cb))
-    for term in ("a", "b", "a"):
-        s.search(term)
-    expected = []
-    for i in order:
-        p[i]([i])
-        if i == 2:
-            expected = [2]
-        assert s.results == expected, (order, i, s.results)
+def check_orders(terms, count):
+    for order in permutations(range(count)):
+        p = []
+        s = Search(lambda q, cb: p.append(cb))
+        for term in terms:
+            s.search(term)
+        assert len(p) == count
+        expected = []
+        for i in order:
+            p[i]([i])
+            if i == count - 1:
+                expected = [i]
+            assert s.results == expected, (terms, order, i, s.results)
 
+check_orders(("a", "b", "a"), 3)
+# A clear must not recycle the identity of an outstanding request.
+check_orders(("retry", "", "retry"), 2)
+
+p = []
+s = Search(lambda q, cb: p.append(cb))
+s.search("initial")
+p[0]([0])
+assert s.results == [0]
 s.search("c")
 s.search("")
-p[3]([3])
-assert s.results == [] and len(p) == 4
+assert s.results == [] and len(p) == 2
+p[1]([1])
+assert s.results == []
 s.search("pending")
 t = Search(lambda q, cb: cb([q]))
 t.search("sync")
 assert t.results == ["sync"] and s.results == []
-p[4]([4])
-assert s.results == [4] and t.results == ["sync"]
+p[2]([2])
+assert s.results == [2] and t.results == ["sync"]
 """)
     results["refactor"] = probe("""
 from labels import total

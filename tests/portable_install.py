@@ -46,7 +46,8 @@ def smoke():
         mode = agents / "sahapap-mode"
         assert not (mode / "references").exists()
         source_mode = Path(__file__).resolve().parents[1] / "skills/sahapap-mode"
-        for doc in [source_mode / "SKILL.md", *source_mode.glob("playbooks/*.md")]:
+        for doc in [source_mode / "SKILL.md", source_mode / "worker.md",
+                    source_mode / "coordination.md", *source_mode.glob("playbooks/*.md")]:
             installed = mode / doc.relative_to(source_mode)
             assert installed.read_text(encoding="utf-8") == doc.read_text(encoding="utf-8"), doc
         assert "~/.agents/skills/tdd/SKILL.md" in (mode / "playbooks/bug-fix.md").read_text(encoding="utf-8")

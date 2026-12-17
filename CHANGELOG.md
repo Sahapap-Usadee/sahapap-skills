@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.0)
+
+- [Lead a batch of fixes](README.md#lead-a-batch-of-changes) with limits on workers, time and delivery. Continue independent work when one item stalls. Check ownership and local changes before resuming.
+- [Share project skills across worktrees](skills/sahapap-mode/worker.md) while testing the files and revision assigned to each worker.
+- [Check PR readiness](skills/sahapap-mode/playbooks/review-and-pr.md#readiness) against the current base and head. Confirm remote actions before retrying. Unattended merges require a non-author verdict on the final change and permission to merge.
+- [Diagnose races](skills/sahapap-mode/playbooks/bug-fix.md) by replaying distinct callback orders before and after a fix. The [offline check](evals/README.md) now catches a stale response after clearing and retrying the same query.
+- Keep installation checks in setup and maintenance. Start [handoffs](skills/recall/SKILL.md) from live state and consult history only for missing context.
+- All 76 skills, seven playbooks and upstream pins are unchanged in scope. Use the existing [install command](README.md#install) to update. No migration is required.
+
 ## [1.1.1](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.1.1)
 
 - Try [PR reviews and Jira bug fixes](README.md#use-it-in-your-project) with short prompts and sample findings. See how repeating a search can expose a stale response.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Sahapap Mode"
-  short_description: "Personal engineering mode: playbooks, verification-first rigor, alignment, TDD, and review"
+  short_description: "Solve coding tasks or lead a team through verified PR delivery"
 policy:
   allow_implicit_invocation: false

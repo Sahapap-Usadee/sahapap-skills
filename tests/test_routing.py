@@ -18,12 +18,17 @@ class RoutingTests(unittest.TestCase):
             copy = skills / "sahapap-mode"
             shutil.copytree(MODE, copy)
             self.assertIn("missing specialist tdd/SKILL.md", str(check(copy)))
-            for doc in [copy / "SKILL.md", *copy.glob("playbooks/*.md")]:
+            for doc in [*copy.glob("*.md"), *copy.glob("playbooks/*.md")]:
                 for rel in re.findall(r"`~/.agents/skills/([^`]+)`", doc.read_text()):
                     dest = skills / rel
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.touch()
             self.assertEqual(check(copy), [])
+            trail = skills / "show-me-your-work/SKILL.md"
+            trail.unlink()
+            self.assertIn("coordination.md: missing specialist show-me-your-work/SKILL.md",
+                          str(check(copy)))
+            trail.touch()
             guide = copy / "playbooks/bug-fix.md"
             text = guide.read_text()
             for change, reason in [

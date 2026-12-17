@@ -17,7 +17,7 @@ Don't commit or push.
 
 The [bug-fix playbook](skills/sahapap-mode/playbooks/bug-fix.md) calls for that extra case. Expect a before-and-after replay, a note on whether the app itself was tested and an independent review or a clear **review pending**.
 
-[Install](#install) · [PR and Jira examples](#use-it-in-your-project) · [Try it here](#try-it-here) · [Browse the skills](#browse-the-skills)
+[Install](#install) · [Lead a batch](#lead-a-batch-of-changes) · [PR and Jira examples](#use-it-in-your-project) · [Try it here](#try-it-here) · [Browse the skills](#browse-the-skills)
 
 ## Install
 
@@ -55,6 +55,24 @@ Keep the review in this chat.
 > **Blocking** · In `checkout.ts:48`, the button locks after payment validation returns. Two clicks during validation can each reach `submitOrder`. I reproduced two POSTs with a delayed validator. Whether the server creates two orders is still unverified.
 
 The [review playbook](skills/sahapap-mode/playbooks/review-and-pr.md#review) checks the exact diff against the request and keeps your files and drafts intact.
+
+### Lead a batch of changes
+
+```text
+/sahapap-mode Implement the three approved
+fixes in the plan. Open a draft PR against
+main for each verified fix.
+Use up to two local workers at a time,
+including reviewers. You may commit and
+push your own branches. Stop after one hour.
+Don't merge or update the tracker.
+```
+
+> **Two drafts opened, one fix blocked.** The search and export fixes passed their checks. The previous writer still has access to the shared index, so I held the import fix. Resume after confirming that writer has stopped or lost access.
+
+The [coordinator](skills/sahapap-mode/coordination.md) keeps independent work moving within the limits you set. Delegation, isolation and background monitoring depend on your host. Opening a draft ends this example. You can also ask for a [readiness check](skills/sahapap-mode/playbooks/review-and-pr.md#readiness) without granting merge permission.
+
+If a project skill exists only in the main checkout, the [worker brief](skills/sahapap-mode/worker.md) points to it there. Workers run checks against their own worktrees and report any check they can't run as pending.
 
 ### Check your own changes before opening a PR
 
@@ -122,7 +140,7 @@ The full install links playbook decisions to the installed specialists. For exam
 | Reproduce a failure and prevent it from coming back | [Bug fix](skills/sahapap-mode/playbooks/bug-fix.md) |
 | Add behavior in small, testable steps | [Feature](skills/sahapap-mode/playbooks/feature.md) |
 | Change the structure while preserving behavior | [Refactoring](skills/sahapap-mode/playbooks/refactoring.md) |
-| Review a diff or prepare a pull request | [Review and PR](skills/sahapap-mode/playbooks/review-and-pr.md) |
+| Review a diff, monitor checks or deliver a PR stack | [Review and PR](skills/sahapap-mode/playbooks/review-and-pr.md) |
 | Split a migration across multiple pull requests | [Multi-phase plan](skills/sahapap-mode/playbooks/multi-phase-plan.md) |
 | Prevent a recurring mistake | [Learn and harden](skills/sahapap-mode/playbooks/learn-and-harden.md) |
 
