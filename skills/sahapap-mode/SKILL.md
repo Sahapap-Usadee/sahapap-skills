@@ -19,6 +19,7 @@ Scope each part of a mixed request separately. Open the matching playbook.
 - Preserve behavior → [refactoring](playbooks/refactoring.md).
 - Plan multiple phases or PRs → [multi-phase plan](playbooks/multi-phase-plan.md).
 - Recurring mistakes or instruction tuning → [learn and harden](playbooks/learn-and-harden.md).
+- Drafting or revising PR descriptions, Jira text or READMEs → apply `~/.agents/skills/unslop/SKILL.md` once before preview or delivery. Edit only the prose. Preserve the language, project template, exact requirements, commands, links and evidence.
 - Authorized comment cleanup → remove obvious narration directly. Keep constraints and directives. Use `~/.agents/skills/no-comments/SKILL.md` for dedicated or unclear cases.
 - Repeated experiments against a target → `~/.agents/skills/figure-it-out/SKILL.md`.
 

@@ -44,6 +44,8 @@ Repeat the install command to update. Add `--dry-run` to preview.
 
 Replace the PR number or Jira key with yours. Your agent needs access to the source. If it can't read the PR or ticket, paste the diff and requirements or the ticket text. The replies below are illustrative.
 
+When you ask for a PR description, Jira text or README, `sahapap-mode` uses `unslop` once before showing the draft. It trims filler while keeping your language, template, exact requirements, commands, links and evidence intact.
+
 ### Review a teammate's PR
 
 ```text

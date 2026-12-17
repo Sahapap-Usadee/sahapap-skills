@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.1](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.1)
+
+- [sahapap-mode](skills/sahapap-mode/SKILL.md#choose-the-workflow) now uses the bundled `unslop` skill once when drafting or revising PR descriptions, Jira text and READMEs. It polishes prose before preview or delivery while preserving the language, template, exact requirements, commands, links and evidence.
+- Update with the existing [install command](README.md#install). No migration or change to publication permissions is required.
+
 ## [1.2.0](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.0)
 
 - [Lead a batch of fixes](README.md#lead-a-batch-of-changes) with limits on workers, time and delivery. Continue independent work when one item stalls. Check ownership and local changes before resuming.
