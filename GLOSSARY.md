@@ -9,7 +9,7 @@ trade-off within a step.
 | --- | --- |
 | Owned skill | Maintained under this repository's skills directory and listed in the [install manifest](skills/update-agent-skills/scripts/owned-skills.txt). |
 | Upstream skill | Maintained by another project. The [lock](upstream.lock.json) records reviewed sources and full bundle pins. |
-| Host or harness | The program running the agent, such as Codex, Claude Code or Cursor. |
+| Host or harness | The program running the agent, such as Codex, Claude Code or Grok Build (formerly Cursor). |
 | Plugin | A package the host registers. Its external skills live in a separate dependency cache. |
 | Stable | The verified release branch used by the full installer. |
 | Latest | The contributor workflow that follows a checkout and live upstream revisions. GitHub's “Latest” badge instead points to a published release. |

@@ -2,25 +2,22 @@
 
 [![Release](https://img.shields.io/github/v/release/Sahapap-Usadee/sahapap-skills)](https://github.com/Sahapap-Usadee/sahapap-skills/releases/latest) [![Verify skills](https://github.com/Sahapap-Usadee/sahapap-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Sahapap-Usadee/sahapap-skills/actions/workflows/check.yml) [Changelog](CHANGELOG.md)
 
-**Give your coding agent a bug. Get back a way to reproduce it, a fix, and the evidence that it worked.**
+**What if the tests pass and users still see the wrong results?**
 
-[**Read the main skill**](skills/sahapap-mode/SKILL.md) · [Install](#install) · [Examples](#use-it-in-your-project) · [Skills](#browse-the-skills)
-
-[sahapap-mode](skills/sahapap-mode/SKILL.md) chooses a workflow for your request and checks the result where you saw the problem. Start with a symptom, the expected behavior and a boundary.
+[**sahapap-mode**](skills/sahapap-mode/SKILL.md) picks a workflow from your request, checks the behavior you care about and tells you what still needs proof.
 
 ```text
 /sahapap-mode
-Search for "cat", then "cats".
-When "cat" finishes last, it
-overwrites the newer results.
-Reproduce it locally. Make the
-latest search win. Run the same
-check again and show both results.
+When I type "cats" quickly, I sometimes
+see results for "cat". Fix it locally.
+Don't commit or push.
 ```
 
-**What to look for** · A failing test with reversed responses, the same test passing after the fix, and a clear statement about whether the agent tried the search in the app.
+**The case you didn't have to ask for** · Try `cat → cats → cat`. A fix that compares only the search text lets the first “cat” response overwrite the last one. Both match the text, but only one belongs to the latest request.
 
-[See the bug-fix playbook](skills/sahapap-mode/playbooks/bug-fix.md) · [Try a read-only task](#try-it-here)
+The [bug-fix playbook](skills/sahapap-mode/playbooks/bug-fix.md) calls for that extra case. Expect a before-and-after replay, a note on whether the app itself was tested and an independent review or a clear **review pending**.
+
+[Install](#install) · [PR and Jira examples](#use-it-in-your-project) · [Try it here](#try-it-here) · [Browse the skills](#browse-the-skills)
 
 ## Install
 
@@ -37,55 +34,60 @@ Requires Git, Node.js 22.20+ and Python 3.9+ on macOS or Linux. Windows needs Py
 Cite the source. Don't change files.
 ```
 
-Use `$sahapap-mode` in Codex. Repeat the install command to update. Add `--dry-run` to preview.
+Use `/sahapap-mode` in Claude Code or `$sahapap-mode` in Codex. For [Grok Build desktop (formerly Cursor)](https://grok.com/news/cursor-is-now-grok-build), the installer links `sahapap-mode` and `update-agent-skills` into `~/.cursor/skills/`.
+
+Repeat the install command to update. Add `--dry-run` to preview.
 
 [Update or remove](INSTALL.md#full-bundle) · [Troubleshooting](INSTALL.md#troubleshooting-and-updates) · [Plugins](INSTALL.md#native-plugins)
 
 ## Use it in your project
 
-Start with `sahapap-mode`. Tell it what you saw, what should happen, and where to stop. It reads your project's instructions and picks a playbook. The examples use Claude Code syntax. In Codex, replace the leading `/` with `$`.
+Replace the PR number or Jira key with yours. Your agent needs access to the source. If it can't read the PR or ticket, paste the diff and requirements or the ticket text. The replies below are illustrative.
 
-### Investigate a bug before editing
-
-```text
-/sahapap-mode A user signs out while a
-request is pending. The next user briefly
-sees the previous user's favorites.
-Trace the data. Cite the code and propose
-a test. Stop before editing.
-```
-
-With only a trace, expect a source location where available, a hypothesis and the missing check. Once the diagnosis makes sense, continue in the same chat.
+### Review a teammate's PR
 
 ```text
-/sahapap-mode Add the failing test.
-Complete the old request after the new
-user signs in. Fix the cause. Show the
-test before and after the fix.
-Don't commit or push.
+/sahapap-mode Review PR #42.
+It should prevent duplicate orders.
+Keep the review in this chat.
 ```
 
-### Add a feature with a clear boundary
+> **Blocking** · In `checkout.ts:48`, the button locks after payment validation returns. Two clicks during validation can each reach `submitOrder`. I reproduced two POSTs with a delayed validator. Whether the server creates two orders is still unverified.
+
+The [review playbook](skills/sahapap-mode/playbooks/review-and-pr.md#review) checks the exact diff against the request and keeps your files and drafts intact.
+
+### Check your own changes before opening a PR
 
 ```text
-/sahapap-mode Add a "Clear filters" button
-to the search page. Clear the filters,
-keep the search text, and fetch results
-once. Test all three behaviors.
-Leave the API unchanged.
+/sahapap-mode Review my local changes.
+"Clear filters" should keep the search
+text and fetch results once. Review only.
 ```
 
-### Review a change without modifying it
+> **One regression** · Clearing filters keeps “boots” in the search box, but both the reset handler and the filter listener trigger a fetch. The existing test only checks the text. Add a request-count assertion to catch the second fetch.
+
+### Take a Jira bug from report to local fix
 
 ```text
-/sahapap-mode Review my uncommitted changes.
-Can a double-click submit two orders?
-Trace the click through to the API.
-Show the failure sequence and cite the
-relevant lines. Don't edit or publish.
+/sahapap-mode Investigate SHOP-123.
+Why does a removed item come back
+after refresh? Stop before editing.
 ```
 
-An isolated low-risk edit can finish with a focused check. A one-line race still needs failure cases, runtime evidence and an independent reviewer. If delegation is unavailable, expect a pending review with the request, diff and checks for a fresh reviewer. [See how risk sets the checks](skills/sahapap-mode/SKILL.md#verification-by-risk).
+> **Two possible causes** · The UI hides the item immediately. The ticket screenshot can't tell us whether the delete failed or the refresh returned stale data. Check the delete response and the next cart read for the same item.
+
+If the ticket says a failed removal must keep the item visible and show an error, continue in the same chat.
+
+```text
+/sahapap-mode Reproduce SHOP-123 and fix
+it locally. Check the ticket's acceptance
+criteria. Don't commit, push or
+update Jira.
+```
+
+> **Local replay** · With a rejected delete, the cart used to show success until refresh. It now keeps the item visible and shows an error. The regression test failed before the fix and passed afterward. Successful removal still survives refresh. Device check pending.
+
+If the agent can't reproduce the failure, the [investigation](skills/sahapap-mode/playbooks/investigation.md#diagnosis) ends with the missing evidence and the next check.
 
 ## Try it here
 

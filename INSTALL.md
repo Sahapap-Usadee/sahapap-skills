@@ -4,7 +4,7 @@
 
 Run the [README command](README.md#install) on macOS, Linux or Windows. Installation requires Git, Node.js 22.20+, npm and Python 3.9+ (Windows 3.12+, local NTFS). Use Windows and WSL as separate installations. Bash is optional for shell helpers.
 
-- Find 76 skill folders in `~/.agents/skills/` or `%USERPROFILE%\.agents\skills`. Start with `sahapap-mode/SKILL.md`. Claude Code gets 46 host-specific pstack folders and links to the rest. Cursor gets explicit links for the router and updater. Links use Windows junctions or Unix symlinks.
+- Find 76 skill folders in `~/.agents/skills/` or `%USERPROFILE%\.agents\skills`. Start with `sahapap-mode/SKILL.md`. Claude Code gets 46 host-specific pstack folders and links to the rest. Grok Build desktop (formerly Cursor) gets links for the router and updater in `~/.cursor/skills/`. Links use Windows junctions or Unix symlinks.
 - Run `/update-agent-skills` in compatible hosts or repeat the install command to update to the verified Stable release. Check `Active version` against the [latest release](https://github.com/Sahapap-Usadee/sahapap-skills/releases/latest). Upstream revisions are [pinned](upstream.lock.json). A newer upstream commit requires review before release.
 - Ownership hashes live in `~/.local/share/sahapap-skills/installed.json`. Installation and removal stop on conflicting or modified folders. Move your customized folder outside the skill roots after backing it up. Repeat the command to restore the managed version. Avoid editing skills while an install is running.
 - Preview removal below. Review the paths and remove `--dry-run` to remove managed files. Restart your agent.
@@ -52,9 +52,9 @@ In a new session, type `/sahapap-skills:sahapap-mode` followed by your task.
 </details>
 
 <details>
-<summary>Cursor Agent CLI</summary>
+<summary>Grok Build CLI (cursor-agent)</summary>
 
-For everyday Cursor use, choose [Stable](README.md#install). To try the local CLI plugin separately, clone the `stable` branch and run the following from your project, replacing the path with your checkout.
+For Grok Build desktop, choose [Stable](README.md#install). If `cursor-agent --help` lists `--plugin-dir`, you can try the local CLI plugin separately. To do so, clone the `stable` branch and run the following from your project, replacing the path with your checkout.
 
 ```bash
 cursor-agent --plugin-dir /absolute/path/to/sahapap-skills

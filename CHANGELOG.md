@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.1.1)
+
+- Try [PR reviews and Jira bug fixes](README.md#use-it-in-your-project) with short prompts and sample findings. See how repeating a search can expose a stale response.
+- Find [Grok Build desktop](INSTALL.md#full-bundle) under its new name. Existing Cursor paths still apply.
+- Documentation only. Skills, dependency pins and installation behavior are unchanged. No migration is required.
+
 ## [1.1.0](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.1.0)
 
 - [Coordinate parallel work](skills/parallel-swarm/SKILL.md) with one writer per scope. Wait for prerequisite writes, confirm ownership on resume and recheck only affected results.
