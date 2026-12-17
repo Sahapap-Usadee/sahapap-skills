@@ -52,6 +52,15 @@ Publish notes with migration steps, test evidence and known limitations. Check t
 public Latest release and follow its README links. Leave a failed tag intact and
 investigate before retrying publication.
 
+## Recover a stalled CI queue
+
+During an approved release, if a branch or tag check stays `queued` for over 5 minutes
+with no runner and no started steps, recheck the ref, SHA and current attempt.
+If it still matches and all other jobs are successful or equally stalled, run
+`gh run cancel <run-id>`, wait for `cancelled`, then `gh run rerun <run-id>` once.
+Resume monitoring all required platforms. If the queue stalls again, report the
+run URL and blocked jobs. Never cancel active jobs or retry test failures this way.
+
 ## Check the Stable branch
 
 Publish the verified tag as Latest. [Publish Stable](../.github/workflows/stable.yml)
