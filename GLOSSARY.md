@@ -14,7 +14,7 @@ trade-off within a step.
 | Stable | The verified release branch used by the full installer. |
 | Latest | The contributor workflow that follows a checkout and live upstream revisions. GitHub's “Latest” badge instead points to a published release. |
 | Real-surface proof | Evidence from the surface where the user saw the problem, such as replaying the failing search in the app. |
-| Independent review | An assessment by a reviewer who did not write the change, using the original request and the final diff. |
+| Independent review | A [fresh non-author's assessment](skills/sahapap-mode/playbooks/review-and-pr.md#independent-review) of the final change against the request, using independently checked evidence. |
 
 A successful install shows that the files and links work. Discovery means the host can
 find the skill. A [behavior check](evals/README.md) asks what the agent actually does.

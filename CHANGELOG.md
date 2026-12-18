@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.2)
+
+- Before marking an agent-prepared PR ready, [sahapap-mode](skills/sahapap-mode/playbooks/review-and-pr.md#independent-review) requires a fresh reviewer who checks the final change without the author's chat or conclusions. If independent review is unavailable, keep the PR in draft or unpublished.
+- For high-risk changes, the reviewer chooses and runs a failure case. Reuse a passing review while the inputs and coverage still match. Merge requirements still apply.
+- Update with the existing [install command](README.md#install). No migration is required.
+
 ## [1.2.1](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.1)
 
 - [sahapap-mode](skills/sahapap-mode/SKILL.md#choose-the-workflow) now uses the bundled `unslop` skill once when drafting or revising PR descriptions, Jira text and READMEs. It polishes prose before preview or delivery while preserving the language, template, exact requirements, commands, links and evidence.

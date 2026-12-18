@@ -8,7 +8,8 @@ Inherit the host model unless a different choice is requested and supported. Rea
 
 - Write only within your assigned scope. Check prerequisites and starting state. Preserve existing edits and read-only boundaries. Decide reversible details within scope. Return approvals, irreversible actions and external writes to the coordinator.
 - Apply the assigned checks and [verification by risk](SKILL.md#verification-by-risk). Preserve behavior outside the change. Report existing debt separately unless the change worsens or exposes it.
-- Distinguish a failed check, proven defect or contract violation from a missing required gate. Leave the latter pending. Never grant your own independent verdict.
+- Distinguish a failed check, proven defect or contract violation from a missing required gate. Leave the latter pending. Never approve your own work.
+- As an [independent reviewer](playbooks/review-and-pr.md#independent-review), preserve the implementation and isolate your probes. If you wrote the change or inherited the author's conversation, flag the conflict and leave the verdict pending.
 - Tie each check to its tested revision or working state, including local and untracked changes. Report changed files, decisions, redacted commands, exit codes, observations and risks. Mark skipped checks `not tested`, unclear results `inconclusive`. Omit raw logs.
 - For handoff, identify relevant uncommitted files by a reproducible snapshot or content digest. A path and HEAD alone cannot identify local edits.
 - On hold, handoff or unexpected ownership changes, cease writes, propagate the hold and report live or unconfirmed writers, outstanding checks and the next action. Preserve drafts. Resume only after release and confirmation of ownership and current inputs.

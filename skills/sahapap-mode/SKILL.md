@@ -33,11 +33,11 @@ Assess each change separately. Apply the strongest applicable gate to integratio
 - **Normal** · Check changed behavior against acceptance criteria and regressions on the affected surface. Seek another reviewer for a specific unresolved concern.
 - **High** · Shared state, concurrency (including late callbacks after clear or reissue), permissions, sensitive data, migrations or contested behavior require failure cases, runtime evidence and independent review regardless of diff size.
 
-Require a non-author verdict on the final change before an unattended merge, even for low-risk work. Never approve on a human's behalf.
+At any risk level, require a passing [independent review](playbooks/review-and-pr.md#independent-review) of the final change before presenting an agent-prepared PR as ready for review or merging unattended. Never approve on a human's behalf.
 
 Inspect the final diff. Tie evidence to the tested revision and relevant dirty or untracked inputs and outputs. Refresh affected checks and required reviews after changes. Reuse results only when their dependencies and tested content still match.
 
-Use a fresh non-author for authorized [independent review](playbooks/review-and-pr.md#review). If a required check or reviewer is unavailable, finish allowed checks and report the pending gate, scope and next check. Replay cannot replace review.
+If a required check, isolated reviewer or permission to delegate is unavailable, finish allowed checks and report the pending gate and next step. Self-checks cannot clear independent review.
 
 ## Core principles
 

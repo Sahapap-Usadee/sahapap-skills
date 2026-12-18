@@ -74,6 +74,8 @@ Don't merge or update the tracker.
 
 The [coordinator](skills/sahapap-mode/coordination.md) keeps independent work moving within the limits you set. Delegation, isolation and background monitoring depend on your host. Opening a draft ends this example. You can also ask for a [readiness check](skills/sahapap-mode/playbooks/review-and-pr.md#readiness) without granting merge permission.
 
+To take a draft further, ask “Use a fresh reviewer to check the export fix. Mark the draft ready for review if it passes. Don't merge.” The [reviewer](skills/sahapap-mode/playbooks/review-and-pr.md#independent-review) checks the final change without inheriting the author's chat. If the host can't isolate the reviewer, the draft stays open with review pending.
+
 If a project skill exists only in the main checkout, the [worker brief](skills/sahapap-mode/worker.md) points to it there. Workers run checks against their own worktrees and report any check they can't run as pending.
 
 ### Check your own changes before opening a PR
