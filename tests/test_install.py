@@ -130,5 +130,6 @@ esac"""
                 command = calls[0]
                 self.assertIn("mattpocock/skills", command)
                 self.assertIn("tdd", command)
+                self.assertNotIn("setup-pre-commit", command.split())
                 self.assertFalse((self.skills / "tdd").is_symlink())
                 self.assertFalse((self.home / ".claude/skills/tdd").is_symlink())

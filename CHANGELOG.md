@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.4](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.4)
+
+- Update [Matt Pocock’s skills](https://github.com/mattpocock/skills/commit/6634aff3416b6cd9cc6ac825ab68349096ff35eb). Code reviews can exceed 400 words per report. The architecture guide uses the skill name without a slash. When a saved value cannot be decoded, new wizard scripts prompt again on Enter to avoid clearing it.
+- The Latest updater stops requesting the retired `setup-pre-commit` skill. Existing copies stay in place.
+- Use the [install command](README.md#install) to update Stable. Regenerate existing wizard scripts to pick up the fix.
+
 ## [1.2.3](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.3)
 
 - [Investigations](skills/sahapap-mode/playbooks/investigation.md#diagnosis) and [bug fixes](skills/sahapap-mode/playbooks/bug-fix.md) start with a direct check. If it cannot isolate the cause, use `diagnosing-bugs`. Reproduction, verification and independent review requirements still apply.

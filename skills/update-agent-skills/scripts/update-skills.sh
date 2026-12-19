@@ -50,6 +50,7 @@ REQUIRED_ANTHROPIC_SKILLS="claude-api"
 # Reserve these names before linking pstack on a fresh host (both sources ship tdd).
 SKIP_PSTACK_SKILLS="swarm poteto-mode poteto-help setup-pstack $REQUIRED_MATT_SKILLS $REQUIRED_ANTHROPIC_SKILLS"
 # Off-domain / on-demand skills kept installed but hidden from always-on idle context
+# Keep legacy setup-pre-commit copies disabled, but never request the retired skill upstream.
 OFF_DOMAIN_DMI="git-guardrails-claude-code migrate-to-shoehorn scaffold-exercises setup-pre-commit claude-api resolving-merge-conflicts"
 
 is_in_list() {
@@ -204,7 +205,7 @@ run_skills_cli() {
 sync_upstream_skills() {
   local action="$1"
   run_skills_cli "$action" -g -y --source mattpocock/skills $REQUIRED_MATT_SKILLS \
-    git-guardrails-claude-code migrate-to-shoehorn scaffold-exercises setup-pre-commit resolving-merge-conflicts
+    git-guardrails-claude-code migrate-to-shoehorn scaffold-exercises resolving-merge-conflicts
   run_skills_cli "$action" -g -y --source anthropics/skills $REQUIRED_ANTHROPIC_SKILLS
 }
 
