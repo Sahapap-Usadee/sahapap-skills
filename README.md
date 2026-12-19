@@ -44,7 +44,7 @@ Repeat the install command to update. Add `--dry-run` to preview.
 
 Replace the PR number or Jira key with yours. Your agent needs access to the source. If it can't read the PR or ticket, paste the diff and requirements or the ticket text. The replies below are illustrative.
 
-When you ask for a PR description, Jira text or README, `sahapap-mode` uses `unslop` once before showing the draft. It trims filler while keeping your language, template, exact requirements, commands, links and evidence intact.
+When you ask for a PR description, Jira text or README, `sahapap-mode` uses `unslop` once before showing the draft. It skips that step for a short README passage when you supply all the facts. In both cases it preserves your language, template, requirements, commands, links and evidence.
 
 ### Review a teammate's PR
 
@@ -134,7 +134,7 @@ the installer or change any files.
 | [Lauren Tan · pstack](https://github.com/cursor/plugins/tree/main/pstack) | 46 | `/architect Sketch two ways to own search state.` |
 | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/claude-api) | 1 | `/claude-api Review this Claude API request.` |
 
-The full install links playbook decisions to the installed specialists. For example, [bug fix](skills/sahapap-mode/playbooks/bug-fix.md) uses `diagnosing-bugs` for hard or intermittent failures. The installer preserves the router and all seven playbooks exactly as written here. Your agent controls which commands appear in its picker.
+The full install links playbook decisions to the installed specialists. For example, [bug fix](skills/sahapap-mode/playbooks/bug-fix.md) calls on `diagnosing-bugs` when a direct check cannot isolate a hard or intermittent failure. The installer preserves the router and all seven playbooks exactly as written here. Your agent controls which commands appear in its picker.
 
 ### Choose a playbook
 

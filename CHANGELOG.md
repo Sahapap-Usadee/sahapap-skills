@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.3](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.3)
+
+- [Investigations](skills/sahapap-mode/playbooks/investigation.md#diagnosis) and [bug fixes](skills/sahapap-mode/playbooks/bug-fix.md) start with a direct check. If it cannot isolate the cause, use `diagnosing-bugs`. Reproduction, verification and independent review requirements still apply.
+- [sahapap-mode](skills/sahapap-mode/SKILL.md#choose-the-workflow) skips `unslop` for short README passages when you supply all the facts. PR descriptions, Jira text and other README work still get a prose review.
+- Update with the existing [install command](README.md#install). No migration is required.
+
 ## [1.2.2](https://github.com/Sahapap-Usadee/sahapap-skills/releases/tag/v1.2.2)
 
 - Before marking an agent-prepared PR ready, [sahapap-mode](skills/sahapap-mode/playbooks/review-and-pr.md#independent-review) requires a fresh reviewer who checks the final change without the author's chat or conclusions. If independent review is unavailable, keep the PR in draft or unpublished.
